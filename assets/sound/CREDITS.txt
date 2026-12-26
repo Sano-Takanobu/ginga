@@ -1,0 +1,35 @@
+『銀河ステーション』の音に使った録音
+
+どれも、録音者または公開者が権利を放棄しています(CC0、またはパブリックドメイン)。
+必要なところだけを切り出し、雑音を減らし、速さと響きを変えて重ねました。
+
+■ 星、文字が星になるとき
+  SSE Library: BELLS
+    HANDBELL/BELLHand_Glass bell; medium size_CS_USC.wav
+    https://archive.org/details/SSE_Library_BELLS  (CC0 1.0)
+
+■ 銀河の響き
+  Singing Bowl Improvisation / luke jones
+    bowls.mp3
+    https://archive.org/details/SingingBowlImprovisation  (パブリックドメイン)
+
+■ 銀河の岸の水
+  Padbuožė, Lithuania, lake waves / alas23/sala
+    waves20221129195748.flac
+    https://archive.org/details/aporee_58825_67492  (Public Domain Mark 1.0)
+
+■ 汽車
+  Anykščiai, Lithuania, in a train / alas23/sala
+    traukinys1.mp3
+    https://archive.org/details/aporee_24599_28537  (Public Domain Mark 1.0)
+  Karvina, Czechia - 965 clickety-clack train ride with announcements / Piotrek Zyla
+    965BIKARWINAinsidetrainwithannouncementsat1103230502003.flac
+    https://archive.org/details/aporee_61800_71101  (Public Domain Mark 1.0)
+  Red Library: Creaks
+    R29-31-Slow Wood Floor Creaks.flac
+    https://archive.org/details/Red_Library_Creaks  (CC0 1.0)
+
+■ 本を読む部屋の空気
+  Oxford Brookes University, Gypsy Lane, Oxford - Brookes Library Quiet Space / Richard Bentley
+    BrookesLibrarySilentSpace040219.mp3
+    https://archive.org/details/aporee_43021_49044  (Public Domain Mark 1.0)
