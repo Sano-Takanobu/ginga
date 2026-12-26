@@ -15,7 +15,7 @@
 | 銀河と車内でドラッグ | 見まわす |
 | 音を出す | 音をつける |
 
-WebGL2 が必要です。Mac の Chrome で確かめています。最初に約0.9MBを読み込みます。
+WebGL2 が必要です。Mac の Chrome で確かめています。最初に約0.9MBを読み込みます。「音を出す」を押すと、音のファイルを約4.5MB読み込みます。
 
 ## 出典と許諾
 
@@ -23,3 +23,4 @@ WebGL2 が必要です。Mac の Chrome で確かめています。最初に約0
 - 底本: 「新編 銀河鉄道の夜」新潮文庫、新潮社
 - テキスト: [青空文庫](https://www.aozora.gr.jp/cards/000081/card456.html)(入力: 中村隆生、野口英司 校正: 野口英司)
 - 書体: しっぽり明朝([SIL Open Font License 1.1](assets/shippori-mincho-LICENSE.txt))
+- 音: 権利が放棄された録音(CC0、またはパブリックドメイン)。[録音の一覧](assets/sound/CREDITS.txt)
