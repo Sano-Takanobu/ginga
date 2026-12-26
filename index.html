@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>銀河ステーション</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#050403;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#e9e2d2;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:14px 16px;min-height:44px;cursor:pointer;letter-spacing:.16em;font-size:13px;text-shadow:0 0 12px #000,0 0 3px #000}
+button:focus-visible{outline:1px solid #9fc4ff;outline-offset:-6px}
+#bar{position:fixed;right:max(6px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));display:flex;opacity:.82}
+#hint{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:14px;letter-spacing:.22em;opacity:0;transition:opacity 1.6s;pointer-events:none;text-shadow:0 0 14px #000,0 0 4px #000}
+#word{position:fixed;left:0;top:0;writing-mode:vertical-rl;font-size:21px;letter-spacing:.2em;line-height:1.8;max-height:70vh;padding:26px 18px;opacity:0;transition:opacity .5s;pointer-events:none;color:#fff;text-shadow:0 0 3px #071127,0 0 8px #071127,0 0 14px #071127;background:radial-gradient(closest-side,#071127c8,#07112700)}
+#about{position:fixed;inset:auto 0 0 0;margin:auto;max-width:560px;box-sizing:border-box;padding:26px 28px 30px;background:#0a0e18f2;font-size:13px;line-height:2;letter-spacing:.04em}
+#about[hidden]{display:none}#about a{color:#a9cbff}
+#no{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;line-height:2}#no[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="本の見開き。文字が紙から浮き上がり、星になって銀河に変わる映像"></canvas>
+<div id="bar"><button id="again" hidden>はじめから</button><button id="sound" aria-pressed="false">音を出す</button><button id="info" aria-expanded="false" aria-controls="about">この本</button></div>
+<div id="hint" aria-live="polite"></div>
+<div id="word" aria-hidden="true"></div>
+<div id="about" hidden>宮沢賢治『銀河鉄道の夜』「六、銀河ステーション」「九、ジョバンニの切符」より<br>底本:「新編 銀河鉄道の夜」新潮文庫、新潮社<br>テキスト:<a href="https://www.aozora.gr.jp/cards/000081/card456.html" target="_blank" rel="noopener">青空文庫</a>(入力:中村隆生、野口英司 校正:野口英司)<br>書体:しっぽり明朝(SIL Open Font License 1.1)</div>
+<div id="no" hidden>この作品には WebGL2 に対応したブラウザーが必要です。</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
