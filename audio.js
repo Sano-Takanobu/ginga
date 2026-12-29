@@ -48,6 +48,7 @@ export class Sound {
       this.roll('far', b - TW, .30 * ss(TB + 11.5, TB + 18.5, b) * (1 - ss(TW - 1, TW + 4, b)), .95 - (b - TB - 11.5) * .07, held); this.roll('coach', b - TW, ride * (1 - .72 * gone), 0, held);
     }
     if (held) return; const often = r => Math.random() < Math.min(b - a, .1) * r;
+    if (x(1.8)) this.star(2, .20, .35);                            // the first letters glow: one hears at once that there is sound
     if (b > 2.6 && b < 10.5 && often(.8)) this.star(any(6), .16, side());
     if (x(v1) || x(v2)) [.5, .375].forEach((r, i) => this.star(0, x(v1) ? .28 : .20, x(v1) ? -.35 : .35, i * .55, r));               // a voice, far away
     if (x(TF)) { this.play('deep', .45, 0, 0, 1, false); for (let i = 0; i < 4; i++) this.star(i * 2, .16, i / 2 - .75, .05 + i * .09); }
