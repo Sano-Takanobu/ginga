@@ -127,16 +127,21 @@ async function start() {
   };
 
   // ---- reading: it goes on by itself; scrolling or stroking the page moves the story either way
-  const sound = new Sound({ TF, TB, TW, TV, v1: 12.6, v2: 14.5 }), hint = $('hint'), word = $('word'); let T = 0, push = 0, hold = 0, touched = false, picked = -1, found = false, frozen = null, hintNow = '';
+  const sound = new Sound({ TF, TB, TW, TV, v1: 12.6, v2: 14.5 }), hint = $('hint'), word = $('word'); const WAIT = 1.25; let T = 0, push = 0, hold = 0, touched = false, picked = -1, found = false, frozen = null, hintNow = '';
   const say = s => { if (s === hintNow) return; hintNow = s; if (s) hint.textContent = s; hint.style.opacity = s ? .86 : 0; }, scrub = d => { push = clamp(push + d, -5, 5); touched = true; if (d < 0) hold = 2.2; }, galaxy = () => T > TB + 9 && T < TW - 3, aboard = () => T > TW + 5, turn = (a, b) => { if (aboard()) { yaw2 = clamp(yaw2 + a, -3, 3); pitch2 = clamp(pitch2 + b, -.75, .55); } else { yaw += a; pitch = clamp(pitch + b, -.55, .95); } }; let ride = null;
-  addEventListener('wheel', ev => { ev.preventDefault(); const d = ev.deltaY * (ev.deltaMode === 1 ? 18 : 1) - ev.deltaX * .6; if (aboard() && d > 0) return; if (aboard() && T > RP.end) T = RP.end; scrub(d * .0052); }, { passive: false });
-  addEventListener('keydown', ev => { if (ev.target.closest?.('button,a')) return; const k = ev.key; if ((galaxy() || aboard()) && /^Arrow(Left|Right)$/.test(k)) turn(k === 'ArrowLeft' ? -.12 : .12, 0); else if (['ArrowDown', 'PageDown', ' ', 'ArrowLeft'].includes(k)) scrub(1.2); else if (['ArrowUp', 'PageUp', 'ArrowRight'].includes(k)) scrub(-1.6); else return; ev.preventDefault(); });
+  addEventListener('wheel', ev => { ev.preventDefault(); if (!begun) return; const d = ev.deltaY * (ev.deltaMode === 1 ? 18 : 1) - ev.deltaX * .6; if (aboard() && d > 0) return; if (aboard() && T > RP.end) T = RP.end; scrub(d * .0052); }, { passive: false });
+  addEventListener('keydown', ev => { if (!begun || ev.target.closest?.('button,a')) return; const k = ev.key; if ((galaxy() || aboard()) && /^Arrow(Left|Right)$/.test(k)) turn(k === 'ArrowLeft' ? -.12 : .12, 0); else if (['ArrowDown', 'PageDown', ' ', 'ArrowLeft'].includes(k)) scrub(1.2); else if (['ArrowUp', 'PageUp', 'ArrowRight'].includes(k)) scrub(-1.6); else return; ev.preventDefault(); });
   let drag = null; const toPtr = ev => { ptr = [ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2]; if (ev.pointerType !== 'touch') { px0 = ptr[0]; py0 = ptr[1]; } };
   let over = false; canvas.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY]; over = true; toPtr(ev); canvas.setPointerCapture(ev.pointerId); });
   canvas.addEventListener('pointermove', ev => { toPtr(ev); over = true; if (!drag) return; const dx = ev.clientX - drag[0], dy = ev.clientY - drag[1]; drag = [ev.clientX, ev.clientY]; if (galaxy() || aboard()) turn(-dx * .0028, dy * .0024); else scrub((-dy + dx) * .011); });
   const up = ev => { drag = null; if (ev.pointerType === 'touch') setTimeout(() => { if (!drag) over = false; }, 2800); }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); document.addEventListener('pointerleave', () => { over = false; });
   $('again').onclick = () => { T = 0; push = 0; hold = 0; yaw = pitch = yaw2 = pitch2 = 0; turned = false; sound.jump(0); $('again').blur(); };
-  $('sound').onclick = ev => { const on = sound.toggle(T); ev.currentTarget.textContent = on ? '音を消す' : '音を出す'; ev.currentTarget.setAttribute('aria-pressed', on); };
+  // the first picture waits for a press: only then may a browser sound. The button in the corner says beforehand whether it will
+  let begun = false, want = true, heard = false; const enter = $('enter'), label = () => { $('sound').textContent = want ? '音を消す' : '音を出す'; $('sound').setAttribute('aria-pressed', want); enter.lastElementChild.textContent = want ? '押すと始まります。音が出ます。' : '押すと始まります。'; };
+  sound.ready().catch(e => console.error('sound:', e)).finally(() => { heard = true; }); setTimeout(() => { heard = true; }, 6000);
+  const invite = () => { if (heard && !enter.className) { enter.className = 'on'; if (document.activeElement === document.body) enter.focus({ preventScroll: true }); } };
+  enter.onclick = () => { if (begun) return; begun = true; if (want) sound.toggle(T); enter.className = 'gone'; enter.blur(); setTimeout(() => enter.remove(), 700); };
+  $('sound').onclick = () => { want = !want; label(); if (begun) sound.toggle(T); };
   $('info').onclick = ev => { const a = $('about'); a.hidden = !a.hidden; ev.currentTarget.setAttribute('aria-expanded', !a.hidden); };
 
   const phrase = i => { if (i < p1) return tx.slice(0, p1); let a = i, b = i; while (a > p1 && !'、。'.includes(tx[a - 1])) a--; while (b < tx.length - 1 && !'、。'.includes(tx[b])) b++; return tx.slice(a, b + 1); };
@@ -149,7 +154,7 @@ async function start() {
   };
   let turned = false; const SEAT = V.norm([-.86, -.20, -.23]); let prev = performance.now(), slow = 0, seen = 0; const loop = now => {
     requestAnimationFrame(loop); const dt = Math.min(.05, (now - prev) / 1000), raw = now - prev; prev = now; if (frozen) return;
-    hold = Math.max(0, hold - dt); const was = T, mv = push * Math.min(1, dt * 7); push -= mv; T += mv + (hold > 0 || Math.abs(push) > .6 ? 0 : dt); if (T < 0) { T = 0; push = 0; } ptrA = mix(ptrA, over && (galaxy() || aboard()) ? 1 : 0, Math.min(1, dt * 5));
+    hold = Math.max(0, hold - dt); const was = T, mv = push * Math.min(1, dt * 7); push -= mv; T += mv + (hold > 0 || Math.abs(push) > .6 ? 0 : dt); if (T < 0) { T = 0; push = 0; } if (!begun && T >= WAIT) { T = WAIT; invite(); } ptrA = mix(ptrA, over && (galaxy() || aboard()) ? 1 : 0, Math.min(1, dt * 5));
     if (!turned && last?.inn && T > TW + 34 && T < TV && V.dot(last.inn.F, SEAT) > .84) { turned = true; T = TV; push = 0; }          // he looks round, and the seat is empty
     if (!ride && T > TW - 4) T = TW - 4; sound.tick(was, T);
     draw(T, now / 1000, Math.round(innerWidth * DPR), Math.round(innerHeight * DPR)); pick(T);

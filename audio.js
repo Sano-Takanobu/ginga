@@ -1,4 +1,4 @@
-// What one hears follows what one sees: the same time, the same beat of the wheels. Nothing is loaded and nothing sounds until the visitor asks for it.
+// What one hears follows what one sees: the same time, the same beat of the wheels. It begins with the visitor's first press; before that a browser lets nothing sound.
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, any = n => Math.floor(Math.random() * n), side = () => Math.random() * 1.7 - .85;
 const FILES = ['shots', 'beds', 'wheels'], STARS = 10;          // cut from recordings by tools/sound.py; whose they are: assets/sound/CREDITS.txt
 export class Sound {
@@ -7,6 +7,8 @@ export class Sound {
     const get = async f => { const r = await fetch(new URL(`./assets/sound/${f}`, import.meta.url)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
     const [map, ...files] = await Promise.all([get('map.json').then(r => r.json()), ...FILES.map(async f => c.decodeAudioData(await (await get(f + '.m4a')).arrayBuffer()))]); return { map, files };
   }
+  // fetched and decoded while the first picture waits, so that the story begins with its sound
+  ready() { return this.data ??= this.load(new OfflineAudioContext(1, 1, 48000)).catch(e => { this.data = null; throw e; }); }
   // c: a context, offline for the tests
   build(c, { map, files }) {
     this.c = c; const G = (v, to) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; };
@@ -18,7 +20,7 @@ export class Sound {
     this.g = { room: bed('room'), water: bed('water'), ring: bed('ring') }; this.when = -1;
   }
   toggle(t) {
-    this.t = t; if (!this.c) { const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); c.resume(); document.addEventListener('visibilitychange', this.hush ||= () => { if (this.c && this.on) document.hidden ? this.c.suspend() : this.c.resume(); }); this.load(c).then(d => { this.build(c, d); this.fade(); }).catch(e => { console.error('sound:', e); c.close(); this.c = null; }); }      // after a failure the next press tries again
+    this.t = t; if (!this.c) { const c = this.c = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 }); c.resume(); document.addEventListener('visibilitychange', this.hush ||= () => { if (this.c && this.on) document.hidden ? this.c.suspend() : this.c.resume(); }); this.ready().then(d => { this.build(c, d); this.fade(); }).catch(e => { console.error('sound:', e); c.close(); this.c = null; }); }      // after a failure the next press tries again
     this.on = !this.on; this.fade(); return this.on;
   }
   fade() { const c = this.c; if (!c || !this.main) return; if (this.on) c.resume(); this.main.gain.cancelScheduledValues(c.currentTime); this.main.gain.setTargetAtTime(this.on ? 1 : 0, c.currentTime, this.on ? .5 : .12); }

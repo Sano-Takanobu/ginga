@@ -16,12 +16,15 @@ button:focus-visible{outline:1px solid #9fc4ff;outline-offset:-6px}
 #word{position:fixed;left:0;top:0;writing-mode:vertical-rl;font-size:21px;letter-spacing:.2em;line-height:1.8;max-height:70vh;padding:26px 18px;opacity:0;transition:opacity .5s;pointer-events:none;color:#fff;text-shadow:0 0 3px #071127,0 0 8px #071127,0 0 14px #071127;background:radial-gradient(closest-side,#071127c8,#07112700)}
 #about{position:fixed;inset:auto 0 0 0;margin:auto;max-width:560px;box-sizing:border-box;padding:26px 28px 30px;background:#0a0e18f2;font-size:13px;line-height:2;letter-spacing:.04em}
 #about[hidden]{display:none}#about a{color:#a9cbff}
+#enter{position:fixed;inset:0;width:100%;border-radius:0;padding:0 16px max(9vh,34px);display:grid;align-content:end;justify-items:center;gap:20px;opacity:0;transition:opacity 1.1s;background:linear-gradient(#0000 58%,#000b)}#enter.on{opacity:1}#enter.gone{opacity:0;pointer-events:none;transition-duration:.6s}
+#enter:focus-visible{outline:none}#enter span{border:1px solid #e9e2d2a0;border-radius:99px;padding:14px 26px;background:#0a0806a8;font-size:16px;letter-spacing:.12em}#enter:hover span,#enter:focus-visible span{border-color:#fff;color:#fff}
 #no{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;line-height:2}#no[hidden]{display:none}
 </style>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="本の見開き。文字が紙から浮き上がり、星になって銀河に変わる映像"></canvas>
-<div id="bar"><button id="again" hidden>はじめから</button><button id="sound" aria-pressed="false">音を出す</button><button id="info" aria-expanded="false" aria-controls="about">この本</button></div>
+<button id="enter"><span>押すと始まります。音が出ます。</span></button>
+<div id="bar"><button id="again" hidden>はじめから</button><button id="sound" aria-pressed="true">音を消す</button><button id="info" aria-expanded="false" aria-controls="about">この本</button></div>
 <div id="hint" aria-live="polite"></div>
 <div id="word" aria-hidden="true"></div>
 <div id="about" hidden>宮沢賢治『銀河鉄道の夜』「六、銀河ステーション」「九、ジョバンニの切符」より<br>底本:「新編 銀河鉄道の夜」新潮文庫、新潮社<br>テキスト:<a href="https://www.aozora.gr.jp/cards/000081/card456.html" target="_blank" rel="noopener">青空文庫</a>(入力:中村隆生、野口英司 校正:野口英司)<br>書体:しっぽり明朝(SIL Open Font License 1.1)<br>音:権利が放棄された録音(<a href="assets/sound/CREDITS.txt" target="_blank" rel="noopener">録音の一覧</a>)</div>
